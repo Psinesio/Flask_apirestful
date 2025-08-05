@@ -1,12 +1,35 @@
-from app_sql import Atividades, Pessoas
+from app_sql import Atividades, Pessoas, usuarios
 from flask import Flask, request
+from flask_httpauth import HTTPBasicAuth
 from flask_restful import Api, Resource
 
+auth = HTTPBasicAuth()
 app = Flask(__name__)
 api = Api(app)
 
+# User authentication
+# usuarios = {"admin": "321", "user": "abc"}
+
+# @auth.verify_password
+# def verify_password(username, password):
+# print("Verificando usuário: ", username)
+# print(usuarios.get(username) == password)
+# if not (username, password):
+#    return False
+# return usuarios.get(username) == password
+
+
+@auth.verify_password
+def verify_password(username, password):
+    print("Verificando usuário: ", username)
+    print(usuarios.get(username) == password)
+    if not (username, password):
+        return False
+    return usuarios.query.filter_by(username=username, password=password).first()
+
 
 class PessoaResource(Resource):
+    @auth.login_required
     def get(self, nome):
         pessoa = Pessoas.query.filter_by(nome=nome).first()
         try:
@@ -39,6 +62,7 @@ class PessoaResource(Resource):
 
 
 class PessoasList(Resource):
+    @auth.login_required
     def get(self):
         pessoas = Pessoas.query.all()
         response = [{"id": i.id, "nome": i.nome, "idade": i.idade} for i in pessoas]
@@ -53,6 +77,7 @@ class PessoasList(Resource):
 
 
 class ListaAtividades(Resource):
+    @auth.login_required
     def get(self):
         atividades = Atividades.query.all()
         response = [

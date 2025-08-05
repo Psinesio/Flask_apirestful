@@ -34,6 +34,35 @@ class Atividades(Base):
     pessoa_id = Column(Integer, ForeignKey("pessoas.id"))
     pessoa = relationship("Pessoas")
 
+    def __repr__(self):
+        return f"<Atividade {self.nome}>"
+
+    def save(self):
+        db_session.add(self)
+        db_session.commit()
+
+    def delete(self):
+        db_session.delete(self)
+        db_session.commit()
+
+
+class usuarios(Base):
+    __tablename__ = "usuarios"
+    id = Column(Integer, primary_key=True)
+    username = Column(String(40), unique=True)
+    password = Column(String(20))
+
+    def __repr__(self):
+        return f"<Usuario {self.username}>"
+
+    def save(self):
+        db_session.add(self)
+        db_session.commit()
+
+    def delete(self):
+        db_session.delete(self)
+        db_session.commit()
+
 
 def init_db():
     Base.metadata.create_all(bind=engine)

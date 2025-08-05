@@ -1,4 +1,4 @@
-from app_sql import Pessoas, db_session
+from app_sql import Pessoas, db_session, usuarios
 
 
 # This script demonstrates basic CRUD operations using SQLAlchemy with a SQLite database.
@@ -29,11 +29,27 @@ def deleta_pessoa():
     pessoa.delete()
 
 
+def insert_usuario(username, password):
+    usuario = usuarios(username=username, password=password)
+    usuario.save()
+
+
+def consulta_usuarios():
+    usuario = usuarios.query.all()
+    print(usuario)
+
+
 if __name__ == "__main__":
     # insere_pessoas()
 
     # altera_pessoa()
 
-    deleta_pessoa()
+    # deleta_pessoa()
 
-    consulta()
+    # consulta()
+
+    insert_usuario("admin", "321")
+
+    insert_usuario("user", "abc")
+
+    consulta_usuarios()
